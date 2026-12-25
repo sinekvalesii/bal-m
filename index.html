@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>26 Aralık buketi</title>
+<meta name="claude:search" content="Dijital çiçek buketi ve yıldönümü kartı. Yedi tomurcuğa dokununca çiçekler açar, her biri kısa bir not gösterir; hepsi açılınca bir mektup belirir ve yapraklar dökülür. Şeftali rengi gün batımı önünde çizilmiş buket. Sanal çiçek, sevgiliye hediye, interaktif tebrik kartı.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f9bda6;--ink:#4b0f22;--red:#c3122f;--paper:#fff4ea}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 clamp(32px,8vw,46px)/1.05 "Yeseva One",Georgia,serif;margin:0;text-wrap:balance}
+button{font:600 17px Figtree,system-ui,sans-serif;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:var(--red);color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 16px 20px;background:linear-gradient(#fbd3b4,#f6a596)}
+#b{display:block;width:100%;max-width:520px;flex:1 1 380px;height:0;min-height:380px;max-height:640px;overflow:visible}
+.f{cursor:pointer;outline:none}
+.f:focus-visible .hit{stroke:var(--ink);stroke-width:3}
+.head,.bud{transition:transform .9s cubic-bezier(.2,1.5,.4,1)}
+.head{transform:scale(0) rotate(-70deg)}
+.on .head{transform:none}
+.on .bud{transform:scale(0)}
+.f:not(.on) .bud{animation:p 2.4s ease-in-out infinite}
+@keyframes p{50%{transform:scale(1.14)}}
+#n{min-height:80px;max-width:34ch;margin:4px 0 12px;display:grid;place-content:center}
+#n b{display:block;font:400 20px/1.2 "Yeseva One",Georgia,serif}
+</style>
+<main>
+<h1>Bugün bizim günümüz</h1>
+<svg id="b" viewBox="0 0 400 520" aria-label="Yedi çiçekli buket"></svg>
+<div id="n" aria-live="polite">Tomurcuklara dokun, buketin açsın.</div>
+<button id="go">Hepsini aç</button>
+</main>
+<style>
+dialog{border:0;padding:32px 26px 26px;width:min(460px,calc(100% - 32px));max-height:88%;overflow:auto;background:var(--paper);color:var(--ink);border-radius:4px;box-shadow:0 18px 0 -8px #7d1b3440}
+dialog::backdrop{background:#4b0f22b8}
+dialog h2{font-size:32px}dialog p{margin:14px 0}
+.sig{font:400 24px "Yeseva One",Georgia,serif;color:var(--red)}
+#fall{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#fall i{position:absolute;top:-30px;width:16px;height:20px;border-radius:80% 10% 80% 40%;animation:d linear forwards}
+@keyframes d{to{transform:translate(60px,110vh) rotate(520deg)}}
+</style>
+<div id="fall" aria-hidden="true"></div>
+<dialog id="m" aria-labelledby="t">
+<h2 id="t">Sevgilim,</h2>
+<p>26 Aralık, sevgili olduğumuz gün. Diğer insanlar için sıradan görünen, benim için hiç sıradan olmayan gün.</p>
+<p>Kutlamayı birkaç gün önceki tatilimizle yaptık. Ama günün kendisi çiçeksiz geçsin istemedim.</p>
+<p>Bu buketin suyu bitmez, yaprağı solmaz. Ne zaman açsan burada, aynı renkte.</p>
+<p>O günden beri yanımda olduğun için teşekkür ederim. Bir sonraki 26 Aralık’ta da, ondan sonrakilerde de yanındayım.</p>
+<p>Seni seviyorum.</p>
+<p class="sig">Birtanen</p>
+<button id="x">Bukete dön</button>
+</dialog>
+<script>{
+const $=i=>document.getElementById(i);
+const ring=(n,d,fill,off=0,s=1)=>Array.from({length:n},(_,i)=>`<path d="${d}" fill="${Array.isArray(fill)?fill[i%fill.length]:fill}" transform="rotate(${off+i*360/n}) scale(${s})"/>`).join('');
+const round='M0 0C-30-8-27-46 0-46C27-46 30-8 0 0Z',long='M0 0C-8-14-8-42 0-46C8-42 8-14 0 0Z',tip='M0 0C-13-18-9-38 0-54C9-38 13-18 0 0Z';
+const mini=(x,y)=>`<g transform="translate(${x} ${y})">${ring(5,round,['#3f7fe0','#5b97ee'],0,.36)}<circle r="4.5" fill="#ffd84a"/></g>`;
+const F=[
+{k:'Lavanta',x:338,y:112,c:'#8a63c9',t:'Yorucu bir günün ardından sesini duymak gibi: sakinleştirir.',
+ h:`<path d="M0 50V-44" stroke="#3c6b3a" stroke-width="4"/>`+[...Array(8)].map((_,i)=>{const y=34-i*11,w=13-i*.9;return `<ellipse cx="${-w*.7}" cy="${y}" rx="${w*.8}" ry="7" fill="#6f49b3" transform="rotate(25 ${-w*.7} ${y})"/><ellipse cx="${w*.7}" cy="${y}" rx="${w*.8}" ry="7" fill="#9a77d8" transform="rotate(-25 ${w*.7} ${y})"/>`}).join('')+`<ellipse cy="-54" rx="6" ry="9" fill="#9a77d8"/>`},
+{k:'Lale',x:243,y:72,c:'#e8508a',t:'İstanbul’un çiçeği. Bu şehrin en güzel yanı sensin.',
+ h:`<path d="M-30-36C-40 10-22 38 0 38C22 38 40 10 30-36L14-14L0-42L-14-14Z" fill="#d43a78"/><path d="M0-42C-24-14-22 24 0 38C22 24 24-14 0-42Z" fill="#f27aa8"/><path d="M0-42C12-10 14 20 0 38C22 24 24-14 0-42Z" fill="#e8508a"/>`},
+{k:'Papatya',x:138,y:96,c:'#fff',t:'Yaprak saymaya gerek yok. Sonuç belli: seviyor.',
+ h:ring(9,long,'#e9dfe6',20,1.05)+ring(9,long,'#fff',0,1.05)+`<circle r="14" fill="#e79a12"/><circle cx="-2" cy="-3" r="11" fill="#ffc933"/>`},
+{k:'Ayçiçeği',x:78,y:202,c:'#ffc21a',t:'O güneşe döner, ben sana.',
+ h:ring(13,tip,'#e58a00',14)+ring(13,tip,'#ffc21a')+`<circle r="25" fill="#4a230f"/><circle r="17" fill="#6d3717"/>`+[...Array(26)].map((_,i)=>{const r=4.2*Math.sqrt(i),a=i*2.4;return `<circle cx="${r*Math.cos(a)}" cy="${r*Math.sin(a)}" r="1.7" fill="#c9822e"/>`}).join('')},
+{k:'Şakayık',x:316,y:216,c:'#ff9fb6',t:'Westeros, Hogwarts, Orta Dünya. En sevdiğim yer hâlâ ekran başında senin yanın.',
+ h:ring(9,round,['#f27f9d','#f590aa'],0,1.12)+ring(8,round,['#ffa9bd','#ff9ab2'],20,.88)+ring(7,round,['#ffc6d2','#ffb6c6'],5,.62)+ring(5,round,['#ffe3e8','#ffd3dc'],30,.36)},
+{k:'Kırmızı gül',x:200,y:178,c:'#c3122f',t:'Klasik, çünkü doğru: seni seviyorum.',
+ h:ring(6,round,['#8e0a22','#9f0d27'],0,1.2)+ring(5,round,['#b5102c','#c3122f'],25,.98)+ring(5,round,['#d52843','#c81a36'],60,.7)+ring(3,round,['#e5475d','#b5102c','#d52843'],10,.44)+`<path d="M-7 2C-7-8 7-9 7 0C7 7-3 7-3 1C-3-3 3-3 3 0" fill="none" stroke="#7a071b" stroke-width="2.5" stroke-linecap="round"/>`},
+{k:'Unutmabeni',x:200,y:284,c:'#4d8be8',t:'26.12. Zaten unutmam, ama çiçeği de burada dursun.',
+ h:mini(-30,2)+mini(28,4)+mini(-12,-22)+mini(14,-24)+mini(0,8)}];
+const leaf=(x,y,r,s,c)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0C-24-26-18-66 0-90C18-66 24-26 0 0Z" fill="${c}"/><path d="M0 0C18-26 14-66 0-90C18-66 24-26 0 0Z" fill="#1f4a2c" opacity=".55"/><path d="M0 0V-78" stroke="#a9c98a" stroke-width="1.5"/></g>`;
+$('b').innerHTML=`<circle cx="200" cy="205" r="188" fill="#ffe3b8"/>
+<ellipse cx="200" cy="508" rx="120" ry="9" fill="#b7485a" opacity=".45"/>
+<path d="M38 268L112 232L200 262L288 232L362 268L216 425H184Z" fill="#e9b98f"/>`
++F.map(f=>`<path d="M${f.x} ${f.y+20}Q${200+(f.x-200)*.75} 300 200 420" fill="none" stroke="#3c6b3a" stroke-width="5"/>`).join('')
++leaf(120,270,-62,1.1,'#3f7d45')+leaf(280,280,58,1.1,'#3f7d45')+leaf(175,180,-28,1.15,'#4d8f4f')+leaf(262,190,24,1.2,'#4d8f4f')+leaf(110,190,-20,1.1,'#3f7d45')+leaf(290,190,40,1,'#3f7d45')+leaf(150,320,-35,1,'#4d8f4f')+leaf(250,320,38,1,'#4d8f4f')
++F.map((f,i)=>`<g transform="translate(${f.x} ${f.y})"><g class="f" data-i="${i}" role="button" tabindex="0" aria-label="${f.k}"><circle class="hit" r="44" fill="transparent"/><g class="bud"><path d="M0-26C-17-10-15 14 0 18C15 14 17-10 0-26Z" fill="${f.c}"/><path d="M-14 0C-14 18-6 24 0 24C6 24 14 18 14 0L6 8L0-4L-6 8Z" fill="#3f7d45"/></g><g class="head">${f.h}</g></g></g>`).join('')
++`<g pointer-events="none"><path d="M38 268C70 330 140 390 184 425L146 506C180 498 220 498 254 506L216 425C260 390 330 330 362 268C310 310 250 325 200 352C150 325 90 310 38 268Z" fill="#fff4ea"/>
+<path d="M362 268C330 330 260 390 216 425L254 506C238 502 220 500 204 500L200 425C190 390 215 360 200 352C250 325 310 310 362 268Z" fill="#f3d8c2"/>
+<path d="M200 420C160 385 128 398 138 422C146 440 180 432 200 424C220 432 254 440 262 422C272 398 240 385 200 420Z" fill="#c3122f"/><path d="M196 424L166 482L180 478L188 490L204 428L220 490L228 478L242 480L206 424Z" fill="#9f0d27"/><rect x="188" y="410" width="24" height="24" rx="7" fill="#e5475d"/>
+<g transform="rotate(-6 290 440)"><path d="M212 424L262 436" stroke="#4b0f22" stroke-width="1.5"/><path d="M262 436L274 420H346V452H274Z" fill="#fffaf4"/><circle cx="273" cy="436" r="3" fill="#4b0f22"/><text x="312" y="443" text-anchor="middle" font-family="Yeseva One,Georgia,serif" font-size="20" fill="#4b0f22">26.12</text></g></g>`;
+const fs=[...document.querySelectorAll('.f')];let done=false;
+const check=()=>{if(!done&&fs.every(f=>f.classList.contains('on'))){done=true;$('go').textContent='Mektubu aç';rain()}};
+const open=e=>{const f=F[e.dataset.i];e.classList.add('on');const b=document.createElement('b');b.textContent=f.k;$('n').replaceChildren(b,f.t);check()};
+const rain=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;$('fall').innerHTML=Array.from({length:32},(_,i)=>`<i style="left:${Math.random()*100}%;background:${F[i%7].c};animation-duration:${4+Math.random()*4}s;animation-delay:${Math.random()*2.5}s"></i>`).join('');setTimeout(()=>$('fall').replaceChildren(),11000)};
+fs.forEach(e=>{e.addEventListener('click',()=>open(e));e.addEventListener('keydown',v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();open(e)}})});
+$('go').addEventListener('click',()=>{if(done)return $('m').showModal();fs.forEach((e,i)=>setTimeout(()=>{e.classList.add('on');if(i===6){$('n').textContent='Her çiçeğin bir notu var, dokunup okuyabilirsin.';check()}},i*180))});
+$('x').addEventListener('click',()=>$('m').close());
+}</script>
+</body></html>
